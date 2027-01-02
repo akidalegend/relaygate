@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from app.main import app, db
 from app.db import RelayDB
 
-@pytedst.fixture(autouse=True)
+@pytest.fixture(autouse=True)
 def isolated_test_db(monkeypatch):
     test_db = RelayDB(db_path=":memory:")
     monkeypatch.setattr("app.main.db", test_db)
